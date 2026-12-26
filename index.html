@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>অভিভাবককে জানান - প্রোটোটাইপ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1fa;--ink:#1d1a2b;--mut:#5f5a78;--pri:#5b3a9a;--onpri:#fff;--pri2:#ede6fa;--ok:#1a7a42;--bad:#b3261e;--card:#fff;--line:#cfc6e6}
+@media (prefers-color-scheme:dark){:root{--bg:#17141f;--ink:#f1eefb;--mut:#b9b3d0;--pri:#b79cf2;--onpri:#17141f;--pri2:#2a2342;--ok:#1a7a42;--bad:#ff8a80;--card:#221d30;--line:#4a4166}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Bengali','Nirmala UI','Segoe UI',sans-serif;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:19px;margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin:4px 0}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mut);background:var(--card)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.tabs .later{border-style:dashed}
+button:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.stage{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.stage>*{min-width:0;max-width:100%}
+@media (max-width:420px){.wrap{padding:10px}.phone{padding:12px}}
+.cap{font-size:12px;color:var(--mut);margin:0 0 6px}
+.phone{width:340px;max-width:100%;min-height:560px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:16px;position:relative;overflow:hidden}
+.web{width:340px;max-width:100%;min-height:560px;background:#fff;color:#1d1a2b;border:2px solid #cfc6e6;border-radius:10px;overflow:hidden;--mut:#5a5670;--pri:#5b3a9a;--onpri:#fff;--pri2:#ede6fa;--line:#cfc6e6;--card:#fff}
+.url{background:#f1eef8;color:#3b3652;font-size:12px;padding:6px 10px;border-bottom:1px solid #cfc6e6;direction:ltr;word-break:break-all}
+.bar{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:10px}
+.screen-bg{opacity:.35;pointer-events:none}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.dlg h2{font-size:17px;margin:0 0 6px}
+.btn{display:block;width:100%;min-height:44px;border:0;border-radius:12px;padding:12px;margin-top:8px;font:inherit;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--pri);color:var(--onpri)}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.ghost{background:transparent;color:var(--mut)}
+.msg{background:var(--pri2);border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.web .msg{color:#1d1a2b}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px}
+.apps{display:flex;gap:10px;margin-top:10px;font-size:12px;text-align:center}
+.apps button{width:72px;min-height:68px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:12px;cursor:pointer;border-radius:10px}
+.apps i{display:block;width:44px;height:44px;border-radius:50%;background:var(--pri2);margin:0 auto 4px}
+.toast{background:var(--ok);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.warn{background:#fdecea;color:#7a1d17;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:var(--pri2);color:var(--pri)}
+.chip.ok{background:#dff3e7;color:#146c3a}
+.w-h{background:#5b3a9a;color:#fff;padding:14px}
+.w-b{padding:14px}
+.plan{border:1px solid #cfc6e6;border-radius:12px;padding:10px;margin:8px 0}
+.plan b{font-size:16px}
+.side{flex:1;min-width:240px;font-size:14px}
+.side h2{font-size:15px;margin:0 0 6px}
+.side ul{margin:0 0 12px;padding-left:18px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>"অভিভাবককে জানান" <span lang="en">/ Ask my guardian</span></h1>
+<p class="note"><span class="badge">প্রোটোটাইপ - নমুনা তথ্য</span> <span lang="en">Clickable design prototype. Sample data only, not connected to the real app. Pick a state below.</span></p>
+<div class="tabs" id="tabs" role="group" aria-label="Prototype states" lang="en"></div>
+<div class="stage"><div id="view"></div><div class="side" id="side" lang="en"></div></div>
+</div>
+<script>
+(function(){
+var MSG='আসসালামু আলাইকুম। আমি brritto অ্যাপে SSC-এর প্রস্তুতি নিচ্ছি। আজকের ফ্রি ক্রেডিট শেষ হয়ে গেছে, রাত ১২:০০টায় আবার পাব। প্রোগ্রামের প্ল্যান ও দাম দেখতে দয়া করে এই লিংকটি খুলবেন:\nhttps://brritto.example/g/k7Qm2xP9vL4nR8tZ\n– রাফি';
+var STATES=[
+ {id:'wall',t:'1. Credits finished',w:'now'},
+ {id:'sheet',t:'2. Share sheet',w:'now'},
+ {id:'sent',t:'3. Shared',w:'now'},
+ {id:'guardian',t:'4. Guardian page (web)',w:'now'},
+ {id:'trial',t:'Edge: unlimited trial',w:'edge'},
+ {id:'qr',t:'Edge: credits left',w:'edge'},
+ {id:'low',t:'Edge: some credits, not enough',w:'edge'},
+ {id:'ratelimit',t:'Edge: 3 links today',w:'edge'},
+ {id:'offline',t:'Edge: offline',w:'edge'},
+ {id:'flagoff',t:'Edge: flag off / old version',w:'edge'},
+ {id:'expired',t:'Edge: link expired',w:'edge'},
+ {id:'status',t:'Later sprint: status + pay',w:'later'}
+];
+var cur='wall',stub=null;
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function cap(t){return '<p class="cap" lang="en">'+t+' <span class="badge" lang="bn">প্রোটোটাইপ - নমুনা তথ্য</span></p>'}
+function bg(c){return '<div class="screen-bg" aria-hidden="true"><div class="bar"><span lang="en">Learn</span><span>ক্রেডিট '+(c==null?'০':c)+'</span></div><div class="msg">টেস্ট ৩: পদার্থবিজ্ঞান (SSC)<br>১০০ ক্রেডিট</div></div>'}
+function phone(inner){return cap("Student's phone")+'<div class="phone">'+inner+'</div>'}
+function web(inner,url){return cap("Guardian's phone (web browser)")+'<div class="web"><div class="url" lang="en">'+esc(url||'https://brritto.example/g/k7Qm2xP9vL4nR8tZ')+'</div>'+inner+'</div>'}
+function wall(o){
+ o=o||{};
+ var h=bg()+'<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ttl" style="margin-top:10px"><h2 id="ttl" tabindex="-1">আজকের ক্রেডিট শেষ</h2><p class="note">রাত ১২:০০টায় আবার ১০০ ক্রেডিট পাবে। এখনই চালিয়ে যেতে চাইলে প্ল্যান দেখো।</p>';
+ h+='<button class="btn pri" data-go="stub:প্ল্যান পাতা (বিদ্যমান পাতা, এই প্রোটোটাইপে বানানো হয়নি)">প্ল্যান দেখো</button>';
+ if(o.ask!==false)h+='<button class="btn sec" data-go="'+(o.offline?'offline':o.limit?'ratelimit':'sheet')+'" id="ask">অভিভাবককে জানান</button>';
+ h+='<button class="btn ghost" data-go="stub:আজকের পড়া শেষ। পরের দিন ক্রেডিট ফিরে আসবে।">পরে</button>';
+ if(o.offline)h+='<div class="warn" role="alert">ইন্টারনেট সংযোগ নেই। সংযোগ এলে আবার চেষ্টা করো।</div>';
+ if(o.limit)h+='<div class="warn" role="alert">আজ আর লিংক পাঠানো যাবে না। কাল আবার চেষ্টা করো।</div>';
+ return phone(h+'</div>');
+}
+var VIEWS={
+ wall:function(){return wall()},
+ sheet:function(){return phone(bg()+'<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ttl"><b id="ttl" tabindex="-1">অভিভাবককে পাঠাও</b><div class="msg" style="margin-top:8px">'+esc(MSG)+'</div><p class="note">তুমি মেসেজটি বদলাতে পারবে। আমরা মেসেজে ফোন নম্বর বা পরীক্ষার নম্বর (মার্কস) যোগ করি না।</p><div class="apps"><button data-go="sent"><i></i><span lang="en">WhatsApp</span></button><button data-go="sent"><i></i><span lang="en">Messenger</span></button><button data-go="sent"><i></i><span lang="en">SMS</span></button><button data-go="sent"><i></i>কপি</button></div><button class="btn ghost" data-go="wall">বাতিল</button></div>')},
+ sent:function(){return phone(bg()+'<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ttl" style="margin-top:10px"><h2 id="ttl" tabindex="-1">মেসেজ শেয়ার করা হয়েছে</h2><p class="note" role="status">অভিভাবক লিংক খুললে প্ল্যান ও দাম দেখতে পারবেন। মেসেজ চ্যাট অ্যাপে সত্যিই গেছে কি না, সেখানে দেখে নাও। রাত ১২:০০টায় তুমি আবার ১০০ ক্রেডিট পাবে।</p><button class="btn sec" data-go="wall">ঠিক আছে</button></div>')},
+ guardian:function(){return web('<div class="w-h"><b lang="en">brritto</b><h2 id="ttl" tabindex="-1" style="font-size:14px;font-weight:400;margin:6px 0 0">রাফি SSC-এর প্রস্তুতি নিচ্ছে</h2></div><div class="w-b"><p style="margin:0 0 6px">রাফি আপনাকে প্ল্যান ও দাম দেখার জন্য এই লিংকটি পাঠিয়েছে। লগইন করতে হবে না।</p><div class="plan"><b>প্রোগ্রামের দাম ৳১৭৯ থেকে শুরু</b><div class="note">দাম নির্বাচিত প্ল্যান অনুযায়ী।</div></div><div class="plan"><b>প্রোগ্রামে কী কী আছে</b><div class="note">বিস্তারিত প্ল্যান পাতায় দেখুন।</div></div><button class="btn pri" data-go="stub:প্ল্যান ও দামের পাতা (এই প্রোটোটাইপে বানানো হয়নি)">প্ল্যান ও দাম দেখুন</button><p class="note">আমরা এই পাতায় ফোন নম্বর বা পরীক্ষার নম্বর (মার্কস) দেখাই না।</p></div>')},
+ trial:function(){return phone('<div class="bar"><span lang="en">Profile</span><span lang="en">Trial active</span></div><div class="dlg"><h2 id="ttl" tabindex="-1">ক্রেডিট: সীমাহীন</h2><p class="note">ট্রায়াল ২৯ ডিসেম্বর ২০২৬ পর্যন্ত।</p></div>')},
+ qr:function(){return phone('<div class="bar"><span lang="en">Learn</span><span>ক্রেডিট ২০০</span></div><div class="dlg"><h2 id="ttl" tabindex="-1">ক্রেডিট আছে</h2><p class="note">আজকের জন্য ২০০ ক্রেডিট বাকি আছে।</p></div>')},
+ offline:function(){return wall({offline:true})},
+ ratelimit:function(){return wall({limit:true})},
+ low:function(){return phone(bg('৪০')+'<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ttl" style="margin-top:10px"><h2 id="ttl" tabindex="-1">ক্রেডিট যথেষ্ট নয়</h2><p class="note">টেস্টে ১০০ ক্রেডিট লাগে, তোমার আছে ৪০। রাত ১২:০০টায় আবার ১০০ ক্রেডিট পাবে।</p><button class="btn pri" data-go="stub:প্ল্যান পাতা (বিদ্যমান পাতা, এই প্রোটোটাইপে বানানো হয়নি)">প্ল্যান দেখো</button><button class="btn sec" data-go="sheet" id="ask">অভিভাবককে জানান</button><button class="btn ghost" data-go="stub:আজকের পড়া শেষ। পরের দিন ক্রেডিট ফিরে আসবে।">পরে</button></div>')},
+ flagoff:function(){return wall({ask:false})},
+ expired:function(){return web('<div class="w-h"><b lang="en">brritto</b></div><div class="w-b"><h2 id="ttl" tabindex="-1" style="font-size:17px">লিংকটির মেয়াদ শেষ হয়ে গেছে</h2><p>এই লিংকটি ৭ দিনের জন্য চালু থাকে। যিনি লিংকটি পাঠিয়েছেন তাঁকে নতুন লিংক পাঠাতে বলুন।</p><button class="btn sec" data-go="stub:brritto সম্পর্কে পাতা (এই প্রোটোটাইপে বানানো হয়নি)">brritto সম্পর্কে জানুন</button></div>')},
+ status:function(){return phone('<div class="bar"><span>অভিভাবকের অনুরোধ</span><span class="tag">পরবর্তী স্প্রিন্ট</span></div><div class="dlg"><h2 id="ttl" tabindex="-1">তোমার অনুরোধের অবস্থা</h2><p><span class="chip">শেয়ার করা হয়েছে</span> <span class="chip">দেখেছেন</span> <span class="chip ok">পেমেন্ট নিশ্চিত</span></p><p class="note">পেমেন্ট নিশ্চিত হলে প্রোগ্রাম চালু হবে।</p><button class="btn pri" data-go="wall">পড়া চালিয়ে যাও</button></div>')}
+};
+var SIDE={
+ wall:['Shown only when: credits cannot pay for the action, not on trial, flag ON, online. Exam level and first name are filled in per student.','Two real choices stay: see plans, or ask a guardian.','Free credits are not changed. No discount.'],
+ sheet:['Prefilled Bangla message; the student can edit it.','The app adds no phone number and no marks to the message.','Link token: 16+ random characters, 7-day expiry, rate-limited, noindex, no-referrer.'],
+ sent:['The app cannot know if the student finished sending in the chat app, so it says "shared", not "delivered".','One link per share; a double tap makes one link; max 3 links a day.'],
+ guardian:['No login. Works on any phone browser.','Price read from the live plan list (from 179 taka).','What the plan includes is not stated here until the product team confirms it.'],
+ trial:['Unlimited-trial students never see the button: nothing can run out.'],
+ qr:['A student whose credits cover the action never sees the button.','The button shows only when the balance cannot pay for the action (0 or too low). One balance source is used for this check.'],
+ low:['Balance 40, test costs 100: the student cannot afford it, so the button shows.','Trigger is "not enough credits for this action", not "balance is 0".'],
+ ratelimit:['Third link of the day already used: a clear message, no new link.'],
+ offline:['No link is created offline. Clear message, nothing is lost.'],
+ flagoff:['Flag OFF, or an app version without the feature: the dialog is unchanged.','About 40% of students stay on old versions for 3+ weeks.'],
+ expired:['Friendly page. It does not show the student name for a stale or guessed link.'],
+ status:['Moved to a later sprint: status chips, in-app guardian payment, reminders.','Open question: should a student see whether a guardian opened the link? Consent decision.']
+};
+function render(focus){
+ $('#tabs').innerHTML=STATES.map(function(s){return '<button class="'+(s.w==='later'?'later':'')+'" data-tab="'+s.id+'" aria-pressed="'+(s.id===cur)+'">'+esc(s.t)+'</button>'}).join('');
+ if(stub){$('#view').innerHTML=phone('<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ttl"><h2 id="ttl" tabindex="-1">এই প্রোটোটাইপে দেখানো হয়নি</h2><p class="note">'+esc(stub)+'</p><button class="btn sec" data-go="back">ফিরে যাও</button></div>')}
+ else $('#view').innerHTML=VIEWS[cur]();
+ $('#side').innerHTML='<h2>What this state shows</h2><ul>'+SIDE[cur].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+ if(focus!==false){var t=$('#ttl');if(t)t.focus({preventScroll:true})}
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-tab]');if(t){cur=t.getAttribute('data-tab');stub=null;render(false);return}
+ var g=e.target.closest('[data-go]');if(!g)return;
+ var v=g.getAttribute('data-go');
+ if(v==='back'){stub=null;render();return}
+ if(v.indexOf('stub:')===0){stub=v.slice(5);render();return}
+ if(VIEWS[v]){cur=v;stub=null;render()}
+});
+window.proto={render:render,state:function(){return cur},stub:function(){return stub},set:function(s){cur=s;stub=null;render(false)},states:STATES.map(function(s){return s.id})};
+render(false);
+})();
+</script>
+</body>
+</html>
